@@ -16,9 +16,11 @@ logs, the result JSON and snap are retained together.
 For an installed snap, run the test on an isolated X11 display with Openbox:
 
 ```sh
-xvfb-run -a -s '-screen 0 1280x900x24 -ac' dbus-run-session -- sh -c \
+xvfb-run -a -s '-screen 0 1280x900x24 -ac' sh -c \
   'openbox & python3 scripts/installed-test.py -- snap run openboardview'
 ```
 
 Dependencies for the test are Xvfb, Openbox, xdotool and Python Pillow. The test
+uses the real user's session bus so snap-confine can create its systemd scope.
+Do not wrap the installed-snap test in a private dbus-run-session bus. The test
 does not validate every supported vendor format, PDF integration or hardware GPU.
