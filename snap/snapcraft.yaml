@@ -23,6 +23,7 @@ parts:
     cmake-parameters:
       - -DCMAKE_BUILD_TYPE=Release
       - -DOBV_BUILD=10.0.0-61ae70c2
+      - -DPython_EXECUTABLE=/usr/bin/python3
     override-build: |
       craftctl default
       sed -i 's|Icon=openboardview|Icon=${SNAP}/share/icons/hicolor/scalable/apps/openboardview.svg|' "$CRAFT_PART_INSTALL/share/applications/openboardview.desktop"
