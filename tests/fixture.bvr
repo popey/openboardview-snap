@@ -1,0 +1,16 @@
+BVRAW_FORMAT_1
+<<Layout>>
+x,y
+0,0
+4,0
+4,3
+0,3
+0,0
+<<Pin>>
+part side id pin x y layer net
+R1 (T) 1 1 1.0 1.0 1 GND
+R1 (T) 2 2 1.5 1.0 1 SIGNAL
+U1 (T) 3 1 2.5 1.0 1 SIGNAL
+U1 (T) 4 2 3.0 1.0 1 VCC
+U1 (T) 5 3 2.5 2.0 1 GND
+U1 (T) 6 4 3.0 2.0 1 VCC
