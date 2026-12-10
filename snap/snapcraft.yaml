@@ -10,8 +10,8 @@ confinement: strict
 
 apps:
   openboardview:
-    command: bin/openboardview
-    desktop: share/applications/openboardview.desktop
+    command: usr/bin/openboardview
+    desktop: usr/share/applications/openboardview.desktop
     extensions: [gnome]
     plugs: [home, removable-media]
 
@@ -22,11 +22,12 @@ parts:
     plugin: cmake
     cmake-parameters:
       - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
       - -DOBV_BUILD=10.0.0-61ae70c2
       - -DPython_EXECUTABLE=/usr/bin/python3
     override-build: |
       craftctl default
-      sed -i 's|Icon=openboardview|Icon=${SNAP}/share/icons/hicolor/scalable/apps/openboardview.svg|' "$CRAFT_PART_INSTALL/share/applications/openboardview.desktop"
+      sed -i 's|Icon=openboardview|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/openboardview.svg|' "$CRAFT_PART_INSTALL/usr/share/applications/openboardview.desktop"
     build-packages:
       - git
       - libsdl2-dev
