@@ -12,6 +12,7 @@ import tempfile
 import time
 
 from PIL import ImageChops, ImageGrab, ImageStat
+from keyboard import quit_chord
 
 
 def xdo(*args, check=True):
@@ -83,7 +84,7 @@ def main():
                             changed = sum(count for value, count in enumerate(difference.histogram()) if value > 20)
                             assert changed > 500, f"board flip did not change rendered geometry: {changed}"
                             result["checks"].append("flip board changes rendered geometry")
-                        xdo("key", "--clearmodifiers", "ctrl+q")
+                        quit_chord(window, xdo)
                         assert process.wait(timeout=15) == 0, "unclean quit"
                         result["checks"].append(f"launch {attempt}: clean keyboard quit")
                     finally:

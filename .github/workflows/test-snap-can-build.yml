@@ -32,6 +32,8 @@ jobs:
           test "$(snap list openboardview | awk 'NR == 2 {print $2}')" = 10.0.0
       - name: Load board, flip, quit and reopen under X11
         run: |
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          python3 -O -m unittest discover -s scripts -p 'test_*.py'
           mkdir -p test-results
           # snap-confine needs the real user bus to create its systemd scope.
           # A private dbus-run-session bus has no user service manager.
